@@ -3,18 +3,19 @@ import time
 
 # SOURCE_IP    = "127.0.0.1"   # Local interface. Final implementation will use 192.168.1.2
 # BROADCAST_IP = "127.0.0.255" # For testing. Final implementation will be 192.168.1.255
-TRANSMIT_PORT = 7500
-RECEIVE_PORT  = 7501
-BUFFER_SIZE   = 1024
-receive_sock  = None
-transmit_sock = None
+TRANSMIT_PORT     = 7500
+RECEIVE_PORT      = 7501
+BUFFER_SIZE       = 1024
+receive_sock      = None
+transmit_sock     = None
+broadcast_address = None
 
 _initialized = False         # Used to enforce explicit initialization of module before any other functions
 
 # Broadcasts the single code of an int : id
 def broadcast_code(code):
     if not _initialized:
-        raise RuntimeError("networking.py is not initialized. call networking.init(source_address) before other functions.")
+        raise RuntimeError("networking.py is not initialized. call networking.init(broadcast_address) before other functions.")
     if   isinstance(code, str):
         message = code
     elif isinstance(code, int):
@@ -36,7 +37,7 @@ def broadcast_code(code):
 # Returns the tuple of ints (player who shot, player who got hit) as their equipment codes
 def receive_codes():
     if not _initialized:
-        raise RuntimeError("networking.py is not initialized. call networking.init(source_address) before other functions.")
+        raise RuntimeError("networking.py is not initialized. call networking.init(broadcast_address) before other functions.")
     # recieve packet, strip the id:id, format the id:id, return tuple(id, id)
     try:
         message, _ = receive_sock.recvfrom(1024)
@@ -54,22 +55,24 @@ def receive_codes():
         raise
 
 # Sets up the module before any work is done
-def init(source_address=None):
+def init(input_address=None):
     global _initialized
+    global broadcast_address
     if _initialized:
         raise RuntimeError("networking.py has already been initialized.")
     #checks if the function has been initialized before
 
-    if source_address is not None:
-        parts = source_address.split(".")
+    if input_address is not None:
+        parts = input_address.split(".")
         if len(parts) != 4:
             raise RuntimeError("networking.init received a poor ip address and failed to initialize networking.py.")
         for part in parts:
             if not part.isdigit():
                 raise RuntimeError("networking.init received a poor ip address and failed to initialize networking.py.")
+            broadcast_address = input_address
     else:
-        source_address = "127.0.0.1"
-    print(f"Using network address : {source_address}")
+        broadcast_address = "127.0.0.1"
+    print(f"Using network address : {broadcast_address}")
     # Checks if the received ip is valid
 
     global receive_sock
@@ -78,7 +81,7 @@ def init(source_address=None):
     try: 
         transmit_sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)    # Sets socket to IPv4 and UDP.
         transmit_sock.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1) # Allows the socket to broadcast.
-        transmit_sock.bind((source_address, 0))                          # Binds the socket to send ports out of source_address
+#        transmit_sock.bind((broadcast_address, 0))                          # Binds the socket to send ports out of broadcast_address
 
         receive_sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)     # Sets socket to IPv4 and UDP.
         receive_sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)  # Allows the socket to quickly reuse the address in case of failure.
