@@ -28,6 +28,7 @@ def broadcast_code(code):
 
     try:
         transmit_sock.sendto((message + '\0').encode("utf-8"), (broadcast_address, TRANSMIT_PORT))
+        print(f"Transmitting {message} to {broadcast_address}{TRANSMIT_PORT}")
     except socket.gaierror as e: # Recoverable, deinit, then reinit
         print(f"[NETWORK ERROR] Bad address or unresolvable host : {e}")
         raise
