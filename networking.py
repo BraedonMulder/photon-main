@@ -27,7 +27,7 @@ def broadcast_code(code):
     #Above insists that it receives an int or a string, message is a string either way
 
     try:
-        transmit_sock.sendto((message + '\0').encode("utf-8"), ("255.255.255.255", 7500))
+        transmit_sock.sendto((message + '\0').encode("utf-8"), (broadcast_address, TRANSMIT_PORT))
     except socket.gaierror as e: # Recoverable, deinit, then reinit
         print(f"[NETWORK ERROR] Bad address or unresolvable host : {e}")
         raise
