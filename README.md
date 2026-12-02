@@ -46,6 +46,8 @@ The Photon logo is shown for 3 seconds, then the program moves to the Player Ent
 
 ## Player Entry
 
+Please enter the broadcast address of your network before entering any users into the system.
+
 The Player Entry screen allows the Photon desk worker to add players to either the red or green team.
 
 The desk worker first enters the player's ID. If that ID is already in the database, the player's codename will load automatically.
@@ -64,6 +66,8 @@ Red players use odd equipment IDs and green players use even equipment IDs.
 | `Ctrl` + `Backspace` | Return to Player Entry screen from Play Action Display |
 
 ## Countdown and Music
+
+Please ensure that your web browser is not blocking the autoplay of audio.
 
 A 30-second countdown is shown before the game starts. A music track is picked at random from the 8 tracks in `photon_tracks/`. The music starts when the countdown shows 15, so the track's own "5, 4, 3, 2, 1" countdown lines up with the screen. When the countdown reaches 0 the game start code (202) is sent and the program moves to the Play Action Display.
 

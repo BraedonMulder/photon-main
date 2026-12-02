@@ -19,7 +19,11 @@ async function runCountdown(){
 		if(i == 15){
 			playMusic();
 		}
-		await sleep(1000);
+		if(i > 5){
+			await sleep(1000);
+		}else{
+			await sleep(1500);
+		}
 	}
 	await fetch('/api/start_game', { method : 'POST' });
 	saveMusicPosition();
